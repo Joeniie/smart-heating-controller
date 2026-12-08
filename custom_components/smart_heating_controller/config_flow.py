@@ -35,13 +35,13 @@ class SmartHeatingControllerConfigFlow(config_entries.ConfigFlow, domain=DOMAIN)
 
         schema = vol.Schema(
             {
-                vol.Required(CONF_SOURCE_SENSOR): selector.EntitySelector(
+                vol.Required(CONF_SOURCE_SENSOR, default="sensor.meterkast_smart_house_heating_pellet_recommended_source"): selector.EntitySelector(
                     selector.EntitySelectorConfig(domain="sensor")
                 ),
-                vol.Required(CONF_PELLET_CLIMATE): selector.EntitySelector(
+                vol.Required(CONF_PELLET_CLIMATE, default="climate.pelletkachel"): selector.EntitySelector(
                     selector.EntitySelectorConfig(domain="climate")
                 ),
-                vol.Required(CONF_AC_CLIMATE): selector.EntitySelector(
+                vol.Required(CONF_AC_CLIMATE, default="climate.air_conditioning_huiskamer"): selector.EntitySelector(
                     selector.EntitySelectorConfig(domain="climate")
                 ),
                 vol.Optional(CONF_PELLET_STATUS_SENSOR): selector.EntitySelector(

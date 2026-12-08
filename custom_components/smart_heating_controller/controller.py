@@ -17,7 +17,6 @@ from .const import (
     CONF_START_TIME,
     CONF_TARGET_TEMPERATURE,
     DEFAULT_TARGET_TEMPERATURE,
-    DOMAIN,
 )
 from .logic import is_within_window, normalize_source
 
@@ -34,6 +33,7 @@ class HeatingController:
         self._lock = asyncio.Lock()
         self._unsub_state = None
         self._unsub_time = None
+        self._off_requested: set[str] = set()
         self._last_action: str | None = None
 
     @property
@@ -93,11 +93,25 @@ class HeatingController:
         self.hass.async_create_task(self.async_reconcile())
 
     async def _turn_off(self, entity_id: str) -> None:
-        if self._state(entity_id) == "off":
+        current_state = self._state(entity_id)
+        if current_state == "off":
+            self._off_requested.discard(entity_id)
             return
-        await self.hass.services.async_call(
-            "climate", "turn_off", {"entity_id": entity_id}, blocking=True
-        )
+        if current_state in {None, "unknown", "unavailable"}:
+            _LOGGER.warning("Cannot safely request shutdown for unavailable entity %s", entity_id)
+            return
+        # Some stove integrations report a non-off HVAC state during their
+        # shutdown/cleaning cycle. Do not send repeated stop commands every minute.
+        if entity_id in self._off_requested:
+            return
+        self._off_requested.add(entity_id)
+        try:
+            await self.hass.services.async_call(
+                "climate", "turn_off", {"entity_id": entity_id}, blocking=True
+            )
+        except Exception:
+            self._off_requested.discard(entity_id)
+            raise
 
     async def _set_heat(self, entity_id: str) -> None:
         await self.hass.services.async_call(
@@ -158,4 +172,3 @@ class HeatingController:
             if self._state(self._aircon) not in {"heat", "auto", "heat_cool"}:
                 await self._set_heat(self._aircon)
             self._last_action = "air_conditioner"
-
