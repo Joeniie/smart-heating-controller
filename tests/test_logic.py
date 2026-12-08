@@ -1,6 +1,15 @@
 from datetime import datetime
+import importlib.util
+from pathlib import Path
 
-from custom_components.smart_heating_controller.logic import is_within_window, normalize_source
+
+_LOGIC_PATH = Path(__file__).parents[1] / "custom_components" / "smart_heating_controller" / "logic.py"
+_SPEC = importlib.util.spec_from_file_location("heating_logic", _LOGIC_PATH)
+_LOGIC = importlib.util.module_from_spec(_SPEC)
+assert _SPEC and _SPEC.loader
+_SPEC.loader.exec_module(_LOGIC)
+is_within_window = _LOGIC.is_within_window
+normalize_source = _LOGIC.normalize_source
 
 
 def test_normalize_recommended_source_values():
