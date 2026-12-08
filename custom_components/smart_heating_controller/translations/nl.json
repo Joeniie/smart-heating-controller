@@ -1,0 +1,32 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Smart Heating Controller",
+        "description": "Kies de sensor met de aanbevolen warmtebron, beide klimaatapparaten en de dagelijkse verwarmingstijden.",
+        "data": {
+          "source_sensor": "Sensor aanbevolen warmtebron",
+          "pellet_climate": "Klimaatapparaat pelletkachel",
+          "ac_climate": "Klimaatapparaat airco",
+          "pellet_status_sensor": "Statussensor pelletkachel (optionele veiligheidscontrole)",
+          "start_time": "Starttijd verwarming",
+          "end_time": "Eindtijd verwarming",
+          "target_temperature": "Gewenste temperatuur"
+        }
+      }
+    },
+    "abort": {"already_configured": "Deze sensor voor de aanbevolen warmtebron is al ingesteld."}
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Verwarmingsschema",
+        "data": {
+          "start_time": "Starttijd verwarming",
+          "end_time": "Eindtijd verwarming",
+          "target_temperature": "Gewenste temperatuur"
+        }
+      }
+    }
+  }
+}

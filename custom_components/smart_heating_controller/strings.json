@@ -1,0 +1,32 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Smart Heating Controller",
+        "description": "Choose the recommended-source sensor, both climate entities, and the daily heating window.",
+        "data": {
+          "source_sensor": "Recommended source sensor",
+          "pellet_climate": "Pellet stove climate entity",
+          "ac_climate": "Air conditioner climate entity",
+          "pellet_status_sensor": "Pellet stove status sensor (optional safety interlock)",
+          "start_time": "Heating start time",
+          "end_time": "Heating end time",
+          "target_temperature": "Target temperature"
+        }
+      }
+    },
+    "abort": {"already_configured": "This recommended-source sensor is already configured."}
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Heating schedule",
+        "data": {
+          "start_time": "Heating start time",
+          "end_time": "Heating end time",
+          "target_temperature": "Target temperature"
+        }
+      }
+    }
+  }
+}
