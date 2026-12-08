@@ -7,6 +7,7 @@ from datetime import time
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import Event, HomeAssistant, callback
 from homeassistant.helpers.event import async_track_state_change_event, async_track_time_change
+from homeassistant.util import dt as dt_util
 
 from .const import (
     CONF_AC_CLIMATE,
@@ -57,7 +58,8 @@ class HeatingController:
         return state.state if state else None
 
     def _window_active(self) -> bool:
-        now = self.hass.config.now()
+        # Home Assistant's dt_util.now() uses the configured local timezone.
+        now = dt_util.now()
         return is_within_window(
             now,
             self.data.get(CONF_START_TIME, time(7).isoformat()),
